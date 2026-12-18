@@ -1,11 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>How old is yas today?</title>
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://age.yasb.tw/">
+    <meta property="og:title" content="How old is yas today?">
+    <meta property="og:description" content="Too old! (Click the link to get the exact time)">
+    <meta name="twitter:title" content="How old is yas today?" />
+    <meta name="twitter:creator" content="@yasbtw" />
+    <meta name="twitter:description" content="click to get yas's age" />
+    <style>
+        * {margin: 0;}
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            min-height: 100vh;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: black;
+                color: white;
+            }
+        }
+    </style>
 </head>
 <body>
-    Yas been alive
+    <div id="howoldcontainer">
+        <h1 id="age">yas's age</h1>
+        <h2 id="days"></h2>
+    </div>
 </body>
+<script>
+    const start = new Date(1293580800 * 1000);
+    const now = new Date();
+    let years = now.getUTCFullYear() - start.getUTCFullYear();
+    let months = now.getUTCMonth() - start.getUTCMonth();
+    let days = now.getUTCDate() - start.getUTCDate();
+    if (days < 0) {
+        months--;
+        days += new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)).getUTCDate();
+    }
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+    const birthday = (months === 0 && days === 0) ? " Birthday!" : "";
+    months = months > 0
+        ? (days === 0 ? ", and " : ", ") + months + " month" + (months > 1 ? "s" : "")
+        : "";
+    days = days > 0
+        ? (months !== "" ? ", and " : " and ") + days + " day" + (days > 1 ? "s" : "")
+        : "";
+    document.getElementById("age").textContent = "yas is " + years + " years" + months + days + " old today." + birthday;
+</script>
 </html>
